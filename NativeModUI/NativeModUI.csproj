@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\refs_local.props" Condition="Exists('..\refs_local.props')" />
+  <Import Project="..\refs.props" Condition="!Exists('..\refs_local.props')" />
+
+  <PropertyGroup>
+    <AssemblyName>NativeModUI</AssemblyName>
+    <RootNamespace>NativeModUI</RootNamespace>
+    <Product>NativeModUI</Product>
+    <Version>1.0.0</Version>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Example\**" />
+  </ItemGroup>
+
+</Project>

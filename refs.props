@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RefsDir Condition="'$(RefsDir)' == ''">$(MSBuildThisFileDirectory).refs</RefsDir>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.*" IncludeAssets="compile" />
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.5" IncludeAssets="compile" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="$(RefsDir)/*.dll" Private="false"
+      Exclude="$(RefsDir)/mscorlib.dll;$(RefsDir)/netstandard.dll;$(RefsDir)/System*.dll;$(RefsDir)/Mono.Security.dll;$(RefsDir)/UnityEngine.dll;$(RefsDir)/UnityEngine.*Module.dll" />
+  </ItemGroup>
+</Project>

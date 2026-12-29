@@ -1,0 +1,25 @@
+<!-- Copy this file as refs_local.props -->
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <GameDir Condition="'$(GameDir)' == ''">path/to/game</GameDir> <!-- replace this with your game path -->
+    <Managed Condition="'$(Managed)' == ''">$(GameDir)/Animal Shelter_Data/Managed</Managed>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.*" IncludeAssets="compile" />
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.5" IncludeAssets="compile" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="$(Managed)/*.dll" Private="false"
+      Exclude="$(Managed)/mscorlib.dll;$(Managed)/netstandard.dll;$(Managed)/System*.dll;$(Managed)/Mono.Security.dll;$(Managed)/UnityEngine.dll;$(Managed)/UnityEngine.*Module.dll" />
+  </ItemGroup>
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)/BepInEx/plugins" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) -> $(GameDir)/BepInEx/plugins" />
+  </Target>
+</Project>

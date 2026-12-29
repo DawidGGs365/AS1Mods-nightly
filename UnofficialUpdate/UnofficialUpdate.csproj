@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Unofficial Update: one BepInEx 5 plugin for Animal Shelter 1 (Mono). Self-contained: the NativeModUI framework (Mods tab in
+    Settings) is built in, in src/Frameworks/NativeModUI. A standalone NativeModUI.dll may also be installed; see NatUiBridge.
+
+    GameDir = Animal Shelter install folder.
+    Build:   dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\Animal Shelter"
+    Deploy:  dotnet build -c Release -p:GameDir="..." -p:DeployToGame=true   (copies UnofficialUpdate.dll into <GameDir>\BepInEx\plugins)
+  -->
+  <Import Project="..\refs_local.props" Condition="Exists('..\refs_local.props')" />
+  <Import Project="..\refs.props" Condition="!Exists('..\refs_local.props')" />
+
+  <PropertyGroup>
+    <AssemblyName>UnofficialUpdate</AssemblyName>
+    <Product>Unofficial Update</Product>
+    <RootNamespace>UnofficialUpdate</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

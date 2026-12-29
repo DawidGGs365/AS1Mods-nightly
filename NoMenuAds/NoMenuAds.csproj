@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\refs_local.props" Condition="Exists('..\refs_local.props')" />
+  <Import Project="..\refs.props" Condition="!Exists('..\refs_local.props')" />
+
+  <PropertyGroup>
+    <AssemblyName>NoMenuAds</AssemblyName>
+    <Product>No Menu Ads</Product>
+    <RootNamespace>NoMenuAds</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>
