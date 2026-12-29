@@ -49,7 +49,6 @@ namespace UnofficialUpdate
                 .Toggle("Save when quitting", Cfg.SaveOnQuit)
                 .Toggle("Save to the currently loaded save", Cfg.SyncSaveName)
                 .Text("Save file name", Cfg.SaveName, ValidateSaveName).EnabledWhen(Cfg.SyncSaveName, false)
-                .Button("Save game now", "Save", SaveNow)
                 // Skilled helpers
                 .Toggle("Enable skilled and expert workers", Cfg.SkilledWorkers)
                 .Dropdown("Expert workers give medicine", () => (int)Cfg.ExpertMedicine.Value, i => Cfg.ExpertMedicine.Value = (MedicineMode)i,
