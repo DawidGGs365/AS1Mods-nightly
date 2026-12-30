@@ -17,6 +17,7 @@
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="$(Managed)/*.dll" Private="false"
       Exclude="$(Managed)/mscorlib.dll;$(Managed)/netstandard.dll;$(Managed)/System*.dll;$(Managed)/Mono.Security.dll;$(Managed)/UnityEngine.dll;$(Managed)/UnityEngine.*Module.dll" />
+    <Reference Include="$(GameDir)/BepInEx/plugins/NativeModUI.dll" Private="false" />
   </ItemGroup>
   <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true'">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)/BepInEx/plugins" />
