@@ -1,58 +1,53 @@
-[size=6][b]No Menu Ads[/b][/size]
+# No Menu Ads
 
-A clean main menu for [b]Animal Shelter[/b]. Removes the DLC store banners and the "Available now!" game promo, so you only see the menu itself.
+A clean main menu for **Animal Shelter**. Removes the DLC store banners and the "Available now!" game promo, so you only see the menu itself.
 
-[list]
-[*][b]Version[/b]: 1.0.0
-[*][b]Plugin ID[/b]: [font=Courier New]com.dawidggs.nomenuads[/font]
-[*][b]Loader[/b]: BepInEx 5.4.23 (Mono)
-[*][b]Requires[/b]: nothing else
-[/list]
+- **Version:** 1.0.0
+- **Plugin ID:** `com.dawidggs.nomenuads`
+- **Loader:** BepInEx 5.4.23 (Mono)
+- **Requires:** Nothing else
 
-[line]
+---
 
-[size=5][b]Features[/b][/size]
+## Features
 
-[list]
-[*]🧹 Hides the three [b]DLC store cards[/b] (Vet Clinic, Horse Shelter, Puppies & Kittens) that open Steam store pages.
-[*]🧹 Hides the [b]"Available now!" promo banner[/b] for the other game.
-[*]The small icons under the logo that show which DLCs you [i]own[/i] stay, because they aren't ads.
-[*]Your DLCs keep working as before. Only the main menu banners are hidden.
-[*]No settings, no changes to your save.
-[/list]
+- 🧹 Hides the three **DLC store cards** (Vet Clinic, Horse Shelter, Puppies & Kittens) that open Steam store pages.
+- 🧹 Hides the **"Available now!" promo banner** for the other game.
+- The small icons under the logo that show which DLCs you *own* stay, because they aren't ads.
+- Your DLCs keep working as before. Only the main menu banners are hidden.
+- No settings, no changes to your save.
 
-[size=5][b]Requirements[/b][/size]
+## Requirements
 
-[list=1]
-[*]The game itself
-[*][url=https://github.com/BepInEx/BepInEx/releases]BepInEx 5.4.23[/url] (x64, Mono). Version 5.4.23.5 is confirmed working.
-[/list]
+1. The game itself.
+2. [BepInEx 5.4.23](https://github.com/BepInEx/BepInEx/releases) (x64, Mono). Version 5.4.23.5 is confirmed working.
 
-[size=5][b]Installation[/b][/size]
+## Installation
 
-[list=1]
-[*]Extract BepInEx into the main game folder.
-[*]Put [font=Courier New]NoMenuAds.dll[/font] in [font=Courier New]<game folder>/BepInEx/plugins[/font].
-[*]Launch the game.
-[/list]
+1. Extract BepInEx into the main game folder.
+2. Put `NoMenuAds.dll` in `/BepInEx/plugins`.
+3. Launch the game.
 
-[size=5][b]Compatibility[/b][/size]
+## Compatibility
 
-Adds to [font=Courier New]MainMenuUI.Start[/font] and hides the [font=Courier New]DLCs[/font] and [font=Courier New]Game Promo[/font] objects of the main menu. It works with other mods.
+Adds to `MainMenuUI.Start` and hides the `DLCs` and `Game Promo` objects of the main menu. It works with other mods.
 
-[size=5][b]Building from source[/b][/size]
+## Building from source
 
-Needs the .NET 6 SDK or newer and the [b]NativeModUI[/b] source folder next to this one ([font=Courier New]../NativeModUI[/font]). It provides the shared build settings; there's no runtime dependency. The game is found at [font=Courier New]../../../../SteamLibrary/steamapps/common/Animal Shelter[/font] by default. Point it somewhere else with [font=Courier New]-p:GameDir[/font]:
+Needs the .NET 6 SDK or newer and the **NativeModUI** source folder next to this one (`../NativeModUI`). It provides the shared build settings; there's no runtime dependency.
 
-[code]dotnet build -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\common\Animal Shelter"[/code]
+The game is found at `../../../../SteamLibrary/steamapps/common/Animal Shelter` by default. Point it somewhere else with `-p:GameDir`:
 
-Add [font=Courier New]-p:DeployToGame=true[/font] to copy the DLL into the game's plugins folder.
+```bash
+dotnet build -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\common\Animal Shelter"
+```
 
-[line]
+Add `-p:DeployToGame=true` to copy the DLL into the game's plugins folder.
 
-[size=5][b]Changelog[/b][/size]
+---
 
-[size=4][b]1.0.0[/b][/size]
-[list]
-[*]First release: DLC banners and game promo removed from the main menu.
-[/list]
+## Changelog
+
+### 1.0.0
+
+- First release: DLC banners and game promo removed from the main menu.
